@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ChangelogPublisher.Services;
 
-internal interface IChangelogWriterService
+internal interface IChangelogWriterService<TChange, TSummary>
 {
     Task PublishAsync();
 }

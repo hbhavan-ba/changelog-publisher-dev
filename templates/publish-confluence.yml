@@ -1,0 +1,59 @@
+# Paste this file into `.github/workflows/`
+name: Confluence Change Tracking
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: read
+  co-pilot-request: write
+
+concurrency:
+  group: confluence-changelog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    # GitHub Environment where variables are set
+    environment: DEV
+
+    steps:
+      - name: Validate configuration
+        env:
+          CLOUD_ID: ${{ vars.CONFLUENCE_CLOUD_ID }}
+          SPACE_ID: ${{ vars.CONFLUENCE_SPACE_ID }}
+          PARENT_ID: ${{ vars.CONFLUENCE_PARENT_PAGE_ID }}
+          API_TOKEN: ${{ secrets.CONFLUENCE_API_TOKEN }}
+          EMAIL: ${{ secrets.CONFLUENCE_EMAIL }}
+        run: |
+          for name in CLOUD_ID SPACE_ID PARENT_ID API_TOKEN EMAIL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is missing"
+              exit 1
+            fi
+          done
+          echo "All configuration values are present."
+      - name: Publish change history
+        uses: hbhavan-ba/changelog-publisher-dev@main
+        with:
+          github-token: ${{ github.token }}
+          pull-request-number: ${{ github.event.pull_request.number }}
+          pull-request-title: ${{ github.event.pull_request.title }}
+          # Optional: Specify the target branch to monitor (default is 'main')
+          target-branch: main
+          # Confluence Cloud ID of organization. See `READ_ME.md` for Brown Advisory's Confluence Cloud ID.
+          confluence-cloud-id: ${{ vars.CONFLUENCE_CLOUD_ID }}
+          # Confluence Space ID where the change tracking page is located.
+          confluence-space-id: ${{ vars.CONFLUENCE_SPACE_ID }}
+          # Confluence Parent Page ID to publish changelog entries under.
+          confluence-parent-page-id: ${{ vars.CONFLUENCE_PARENT_PAGE_ID }}
+          # Email address associated with your Atlassian account.
+          confluence-email: ${{ secrets.CONFLUENCE_EMAIL }}
+          # Atlassian API token for authentication. Must be generated and refreshed periodically.
+          confluence-api-token: ${{ secrets.CONFLUENCE_API_TOKEN }}

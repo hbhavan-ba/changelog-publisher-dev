@@ -1,5 +1,6 @@
 ﻿using ChangelogPublisher.Data;
 using ChangelogPublisher.Data.Configuration;
+using ChangelogPublisher.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
@@ -10,9 +11,9 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace ChangelogPublisher.Services;
+namespace ChangelogPublisher.Services.Implementations;
 
-internal class ConfluenceService : IPublishService
+internal class ConfluenceService : IPublishService<PRSummary>
 {
     HttpClient HttpClient { get; init; }
     PublisherOptions PublisherOptions { get; init; }
@@ -25,27 +26,30 @@ internal class ConfluenceService : IPublishService
         (HttpClient, PublisherOptions, Logger) = 
             (httpClient, publisherOptions.Value, logger);
 
-    public async Task WriteChange(Change change)
+    public async Task WriteChange(PRSummary summary)
     {
-        Logger.LogInformation("Writing change to Confluence for space {SpaceId} and parent page {ParentPageId}", PublisherOptions.ConfluenceSpaceId, PublisherOptions.ConfluenceParentPageId);
+        Logger.LogInformation(
+            "Writing change to Confluence for space {SpaceId} and parent page {ParentPageId}",
+            PublisherOptions.ConfluenceSpaceId,
+            PublisherOptions.ConfluenceParentPageId);
 
-        await MakeConfluenceRequest($"{PublisherOptions.ConfluenceCloudId}/wiki/api/v2/pages", change);
+        await MakeConfluenceRequest($"{PublisherOptions.ConfluenceCloudId}/wiki/api/v2/pages", summary);
     }
 
     async Task MakeConfluenceRequest(
         string path,
-        Change content)
+        PRSummary summary)
     {
         var payload = new
         {
             spaceId = PublisherOptions.ConfluenceSpaceId,
             parentId = PublisherOptions.ConfluenceParentPageId,
             status = "current",
-            title = content.Title,
+            title = summary.Title,
             body = new
             {
                 representation = "storage",
-                value = content.FormatMessage()
+                value = summary.FormatContent()
             }
         };
 

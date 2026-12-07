@@ -9,9 +9,10 @@ internal class EnvironmentVariables
     internal class GitHub
     {
         internal const string GH_TOKEN = "GH_TOKEN";
-        internal const string REPOSITORY = "GITHUB_REPOSITORY";
-        internal const string COMMIT_SHA = "GITHUB_SHA";
+        internal const string PULL_REQUEST_NUMBER = "PULL_REQUEST_NUMBER";
+        internal const string PULL_REQUEST_TITLE = "PULL_REQUEST_TITLE";
         internal const string TARGET_BRANCH = "TARGET_BRANCH";
+        internal const string REPOSITORY = "GITHUB_REPOSITORY";
     }
     internal class  Confluence
     {

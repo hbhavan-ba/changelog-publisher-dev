@@ -5,7 +5,7 @@ using System.Text;
 
 namespace ChangelogPublisher.Services;
 
-internal interface IChangeService
+internal interface IChangeService<TChange>
 {
-    Task<Change> GetChange();
+    Task<TChange> GetChange();
 }

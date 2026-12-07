@@ -8,6 +8,8 @@ using ChangelogPublisher.Data.Configuration;
 using ChangelogPublisher.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
+using ChangelogPublisher.Services.Implementations;
+using ChangelogPublisher.Models;
 
 
 var builder = Host.CreateApplicationBuilder(args);
@@ -23,7 +25,7 @@ builder.Services.AddLogging(opt => opt.AddConsole());
 
 builder.Services.AddSingleton(Options.Create(PublisherOptionsImpl.LoadFromEnvironment()));
 
-builder.Services.AddHttpClient<IChangeService, GithubService>(
+builder.Services.AddHttpClient<IChangeService<PRModel>, GithubService>(
     client =>
     {
         client.BaseAddress = new Uri(
@@ -40,7 +42,7 @@ builder.Services.AddHttpClient<IChangeService, GithubService>(
     }
 );
 
-builder.Services.AddHttpClient<IPublishService, ConfluenceService>(
+builder.Services.AddHttpClient<IPublishService<PRSummary>, ConfluenceService>(
     client =>
     {
         client.BaseAddress = new Uri(
@@ -48,11 +50,12 @@ builder.Services.AddHttpClient<IPublishService, ConfluenceService>(
         );
     });
 
-builder.Services.AddTransient<IChangelogWriterService, ChangelogWriterService>();
+builder.Services.AddTransient<ISummaryService<PRModel, PRSummary>, CopilotSummaryService>();
+builder.Services.AddTransient<IChangelogWriterService<PRModel, PRSummary>, ChangelogWriterService>();
 
 using var host = builder.Build();
 
 var changelogWriter = host.Services
-    .GetRequiredService<IChangelogWriterService>();
+    .GetRequiredService<IChangelogWriterService<PRModel, PRSummary>>();
 
 await changelogWriter.PublishAsync();

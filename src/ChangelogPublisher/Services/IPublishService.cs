@@ -5,7 +5,7 @@ using System.Text;
 
 namespace ChangelogPublisher.Services;
 
-internal interface IPublishService
+internal interface IPublishService<TSummary>
 {
-    Task WriteChange(Change change);
+    Task WriteChange(TSummary summary);
 }

@@ -15,6 +15,13 @@ RUN dotnet publish \
 
 FROM mcr.microsoft.com/dotnet/runtime:10.0
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       ca-certificates curl nodejs npm \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g @github/copilot
+
 WORKDIR /app
 
 COPY --from=build /app/publish .

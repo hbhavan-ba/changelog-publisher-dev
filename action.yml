@@ -3,6 +3,23 @@ name: Publish Changes
 description: Publish GitHub merge history to Confluence
 
 inputs:
+  github-token:
+    required: true
+    description: GitHub token
+
+  pull-request-number:
+    required: true
+    description: Pull Request number
+
+  pull-request-title:
+    required: true
+    description: Pull Request title
+
+  target-branch:
+    required: false
+    default: main
+    description: Target branch to monitor
+
   confluence-cloud-id:
     required: true
     description: Confluence Cloud ID of organization
@@ -23,20 +40,14 @@ inputs:
     required: true
     description: Atlassian API token
 
-  github-token:
-    required: true
-    description: GitHub token
-
-  target-branch:
-    required: false
-    default: main
-    description: Target branch to monitor
 
 runs:
   using: docker
   image: Dockerfile
   env:
     GH_TOKEN: ${{ inputs.github-token }}
+    PULL_REQUEST_NUMBER: ${{ inputs.pull-request-number }}
+    PULL_REQUEST_TITLE: ${{ inputs.pull-request-title }}
     TARGET_BRANCH: ${{ inputs.target-branch }}
     CONFLUENCE_CLOUD_ID: ${{ inputs.confluence-cloud-id }}
     CONFLUENCE_SPACE_ID: ${{ inputs.confluence-space-id }}
