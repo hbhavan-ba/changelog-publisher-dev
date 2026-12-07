@@ -17,7 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  on-merge:
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
 
     # GitHub Environment where variables are set
