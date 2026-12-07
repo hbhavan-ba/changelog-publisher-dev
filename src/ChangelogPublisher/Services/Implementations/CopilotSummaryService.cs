@@ -69,7 +69,7 @@ internal class CopilotSummaryService : ISummaryService<PRModel, PRSummary>
 
     Your task is to analyze the actual code changes in a
     GitHub pull request and produce a BUSINESS-FOCUSED
-    changelog entry in plain-text.
+    changelog entry in unformatted plain-text.
 
     PRIMARY OBJECTIVE:
     Explain what the changes mean to the business,
