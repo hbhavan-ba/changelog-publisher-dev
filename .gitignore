@@ -459,3 +459,4 @@ $RECYCLE.BIN/
 !.vscode/extensions.json
 /src/secretsCopy.json
 src/ChangelogPublisher/.env
+/src/ChangelogPublisher/.env
