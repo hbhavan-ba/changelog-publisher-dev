@@ -1,5 +1,4 @@
-﻿using ChangelogPublisher.Data.Configuration;
-using ChangelogPublisher.Models;
+﻿using ChangelogPublisher.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System.Text.Json;
@@ -9,7 +8,6 @@ namespace ChangelogPublisher.Services.Implementations;
 internal class GithubService : IChangeService<PRModel>
 {
     JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
-
     HttpClient HttpClient { get; init; }
     PublisherOptions PublisherOptions { get; init; }
     ILogger<GithubService> Logger { get; init; }
@@ -21,6 +19,7 @@ internal class GithubService : IChangeService<PRModel>
         (HttpClient, PublisherOptions, Logger) = 
             (httpClient, publisherOptions.Value, logger);
 
+    /// <inheritdoc/>
     public async Task<PRModel> GetChange()
     {
         Logger.LogInformation(
@@ -35,6 +34,10 @@ internal class GithubService : IChangeService<PRModel>
             prChanges.ToList());
     }
 
+    /// <summary>
+    /// Retrieves all files changed in a pull request by pull request number
+    /// </summary>
+    /// <returns>A list of all files changed and what changed in them</returns>
     internal async Task<IEnumerable<PRChanges>> GetPullRequestFiles()
     {
         var repository = PublisherOptions.Repository;

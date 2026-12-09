@@ -1,18 +1,13 @@
-﻿using ChangelogPublisher.Data;
-using ChangelogPublisher.Data.Configuration;
-using ChangelogPublisher.Models;
+﻿using ChangelogPublisher.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using System;
-using System.Collections.Generic;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace ChangelogPublisher.Services.Implementations;
 
+/// <inheritdoc/>
 internal class ConfluenceService : IPublishService<PRSummary>
 {
     HttpClient HttpClient { get; init; }
@@ -26,6 +21,7 @@ internal class ConfluenceService : IPublishService<PRSummary>
         (HttpClient, PublisherOptions, Logger) = 
             (httpClient, publisherOptions.Value, logger);
 
+    /// <inheritdoc/>
     public async Task WriteChange(PRSummary summary)
     {
         Logger.LogInformation(

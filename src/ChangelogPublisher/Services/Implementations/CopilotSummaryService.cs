@@ -1,13 +1,18 @@
 ﻿using ChangelogPublisher.Models;
-using System;
-using System.Collections.Generic;
+using Microsoft.Extensions.Logging;
 using System.Diagnostics;
-using System.Text;
 
 namespace ChangelogPublisher.Services.Implementations;
 
+/// <inheritdoc/>
 internal class CopilotSummaryService : ISummaryService<PRModel, PRSummary>
 {
+    ILogger<CopilotSummaryService> Logger;
+    public CopilotSummaryService(
+        ILogger<CopilotSummaryService> logger) =>
+        (Logger) = (logger);
+
+    /// <inheritdoc/>
     public async Task<PRSummary> GenerateSummary(PRModel changes)
     {
         var prompt = GetPrompt(changes.Title, string.Join('\n', changes.AnalysisInput()));

@@ -1,16 +1,13 @@
 ﻿using dotenv.net;
-
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-
-using ChangelogPublisher.Data.Configuration;
 using ChangelogPublisher.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using ChangelogPublisher.Services.Implementations;
 using ChangelogPublisher.Models;
-
+using ChangelogPublisher;
 
 var builder = Host.CreateApplicationBuilder(args);
 

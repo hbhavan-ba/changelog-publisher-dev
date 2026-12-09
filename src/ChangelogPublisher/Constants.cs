@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace ChangelogPublisher;
 
-namespace ChangelogPublisher.Constants;
-
-internal class EnvironmentVariables
+internal class Constants
 {
     internal class GitHub
     {

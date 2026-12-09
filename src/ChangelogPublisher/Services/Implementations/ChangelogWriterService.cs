@@ -2,6 +2,7 @@
 
 namespace ChangelogPublisher.Services.Implementations;
 
+/// <inheritdoc/>
 internal class ChangelogWriterService : IChangelogWriterService<PRModel, PRSummary>
 {
     IChangeService<PRModel> ChangeService { get; init; }
@@ -15,6 +16,7 @@ internal class ChangelogWriterService : IChangelogWriterService<PRModel, PRSumma
         (ChangeService, SummaryService, PublishService) =
             (changeService, summaryService, publishService);
 
+    /// <inheritdoc/>
     public async Task PublishAsync()
     {
         var change = await ChangeService.GetChange();

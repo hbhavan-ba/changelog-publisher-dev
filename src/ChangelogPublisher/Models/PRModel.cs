@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ChangelogPublisher.Models;
+﻿namespace ChangelogPublisher.Models;
 
 internal record PRModel(
     string Title,
