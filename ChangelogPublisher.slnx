@@ -4,7 +4,7 @@
     <File Path=".gitignore" />
     <File Path="action.yml" />
     <File Path="Dockerfile" />
-    <File Path="READ_ME.md" />
+    <File Path="README.md" />
   </Folder>
   <Folder Name="/Solution Items/templates/">
     <File Path="templates/publish-confluence.yml" />

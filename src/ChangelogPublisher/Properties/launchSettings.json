@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ChangelogPublisher": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

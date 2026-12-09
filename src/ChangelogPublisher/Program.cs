@@ -18,9 +18,10 @@ if (builder.Environment.IsDevelopment())
 builder.Configuration
     .AddEnvironmentVariables();
 
-builder.Services.AddLogging(opt => opt.AddConsole());
+var publisherOptions = PublisherOptionsImpl.LoadFromEnvironment();
+builder.Services.AddSingleton(Options.Create(publisherOptions));
 
-builder.Services.AddSingleton(Options.Create(PublisherOptionsImpl.LoadFromEnvironment()));
+builder.Services.AddLogging(opt => opt.AddConsole());
 
 builder.Services.AddHttpClient<IChangeService<PRModel>, GithubService>(
     client =>
@@ -36,6 +37,11 @@ builder.Services.AddHttpClient<IChangeService<PRModel>, GithubService>(
         client.DefaultRequestHeaders.Accept.ParseAdd(
             "application/vnd.github+json"
         );
+
+        client.DefaultRequestHeaders.Authorization = 
+            new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer",
+                publisherOptions.GitHubToken);
     }
 );
 

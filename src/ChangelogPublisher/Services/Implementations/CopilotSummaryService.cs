@@ -30,7 +30,7 @@ internal class CopilotSummaryService : ISummaryService<PRModel, PRSummary>
         string prompt,
         CancellationToken cancellationToken = default)
     {
-       var startInfo = new ProcessStartInfo
+        var startInfo = new ProcessStartInfo
         {
             FileName = "copilot",
             RedirectStandardOutput = true,
