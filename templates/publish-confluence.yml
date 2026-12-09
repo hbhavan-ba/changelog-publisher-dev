@@ -21,7 +21,7 @@ jobs:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
 
-    # GitHub Environment where variables are set
+    # GitHub Environment where variables are set. Change to whatever value matches your environment
     environment: DEV
 
     steps:
@@ -46,8 +46,6 @@ jobs:
           github-token: ${{ github.token }}
           pull-request-number: ${{ github.event.pull_request.number }}
           pull-request-title: ${{ github.event.pull_request.title }}
-          # Optional: Specify the target branch to monitor (default is 'main')
-          target-branch: main
           # Confluence Cloud ID of organization. See `READ_ME.md` for Brown Advisory's Confluence Cloud ID.
           confluence-cloud-id: ${{ vars.CONFLUENCE_CLOUD_ID }}
           # Confluence Space ID where the change tracking page is located.

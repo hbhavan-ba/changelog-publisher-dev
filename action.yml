@@ -15,11 +15,6 @@ inputs:
     required: true
     description: Pull Request title
 
-  target-branch:
-    required: false
-    default: main
-    description: Target branch to monitor
-
   confluence-cloud-id:
     required: true
     description: Confluence Cloud ID of organization
@@ -48,7 +43,6 @@ runs:
     GH_TOKEN: ${{ inputs.github-token }}
     PULL_REQUEST_NUMBER: ${{ inputs.pull-request-number }}
     PULL_REQUEST_TITLE: ${{ inputs.pull-request-title }}
-    TARGET_BRANCH: ${{ inputs.target-branch }}
     CONFLUENCE_CLOUD_ID: ${{ inputs.confluence-cloud-id }}
     CONFLUENCE_SPACE_ID: ${{ inputs.confluence-space-id }}
     CONFLUENCE_PARENT_PAGE_ID: ${{ inputs.confluence-parent-page-id }}
