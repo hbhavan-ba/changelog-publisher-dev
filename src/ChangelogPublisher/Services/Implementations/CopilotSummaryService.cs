@@ -72,7 +72,7 @@ internal class CopilotSummaryService : ISummaryService<PRModel, PRSummary>
 
     string GetPrompt(string? summaryPrompt, string analysisInput)
     {
-        if (summaryPrompt is string s && string.IsNullOrWhiteSpace(s))
+        if (summaryPrompt is string s && !string.IsNullOrWhiteSpace(s))
         {
             Logger.LogInformation("Using custom prompt - {0}", summaryPrompt);
 
