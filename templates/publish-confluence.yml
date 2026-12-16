@@ -43,12 +43,19 @@ jobs:
       - name: Publish change history
         uses: hbhavan-ba/changelog-publisher-dev@main
         with:
+          # REQUIRED GITHUB INPUTS (do not change)
           github-token: ${{ github.token }}
           pull-request-number: ${{ github.event.pull_request.number }}
           pull-request-title: ${{ github.event.pull_request.title }}
 
-          # Optional prompt to use when generating the summary
-          summary-prompt: ${{ vars.SUMMARY_PROMPT }}
+          # OPTIONAL INPUTS
+          # Uncomment to provide the summary instead of having the action generate one using the Copilot CLI. This can be the output of another action, the body of the pull request itself, or some static text
+          # provided-summary: ${{ github.event.pull_request.body }}
+
+          # Uncomment to specify a custom prompt for the summary. The executed prompt will be `<summary-prompt>:PR Title:<pr-title>Changes:<changes>`
+          # summary-prompt: ${{ vars.SUMMARY_PROMPT }}
+
+          # REQUIRED CONFLUENCE INPUTS (must be supplied)
           # Confluence Cloud ID of organization. See `READ_ME.md` for Brown Advisory's Confluence Cloud ID.
           confluence-cloud-id: ${{ vars.CONFLUENCE_CLOUD_ID }}
           # Confluence Space ID where the change tracking page is located.
