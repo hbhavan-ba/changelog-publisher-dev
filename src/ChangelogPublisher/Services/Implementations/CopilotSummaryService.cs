@@ -17,12 +17,9 @@ internal class CopilotSummaryService : ISummaryService<PRModel, PRSummary>
     {
         var analysisInput = $"Title: {changes.Title}\nChanges: {string.Join('\n', changes.AnalysisInput())}";
 
-        var prompt = !string.IsNullOrWhiteSpace(summaryPrompt)
-            ? $"{summaryPrompt}\n{analysisInput}"
-            : DefaultPrompt(analysisInput);
+        var prompt = GetPrompt(summaryPrompt, analysisInput);
 
-        var content = await InvokeCopilotCLI(
-            prompt);
+        var content = await InvokeCopilotCLI(prompt);
 
         return new PRSummary(
             DateTime.Now,
@@ -71,6 +68,22 @@ internal class CopilotSummaryService : ISummaryService<PRModel, PRSummary>
 
         return output
             .Trim();
+    }
+
+    string GetPrompt(string? summaryPrompt, string analysisInput)
+    {
+        if (summaryPrompt is string s && string.IsNullOrWhiteSpace(s))
+        {
+            Logger.LogInformation("Using custom prompt - {0}", summaryPrompt);
+
+            return $"{summaryPrompt}:\n{analysisInput}";
+        }
+        else
+        {
+            Logger.LogInformation("Using default prompt");
+
+            return DefaultPrompt(analysisInput);
+        }
     }
 
     static string DefaultPrompt(string analysisInput) => $"""
