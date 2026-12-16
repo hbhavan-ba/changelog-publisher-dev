@@ -47,6 +47,7 @@ runs:
     GH_TOKEN: ${{ inputs.github-token }}
     PULL_REQUEST_NUMBER: ${{ inputs.pull-request-number }}
     PULL_REQUEST_TITLE: ${{ inputs.pull-request-title }}
+    SUMMARY_PROMPT: ${{ inputs.summary-prompt }}
     CONFLUENCE_CLOUD_ID: ${{ inputs.confluence-cloud-id }}
     CONFLUENCE_SPACE_ID: ${{ inputs.confluence-space-id }}
     CONFLUENCE_PARENT_PAGE_ID: ${{ inputs.confluence-parent-page-id }}
