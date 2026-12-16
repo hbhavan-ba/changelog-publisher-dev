@@ -7,6 +7,7 @@ public sealed class PublisherOptions
     public required string PullRequestTitle { get; init; }
     public required string Repository { get; init; }
 
+    public string? ProvidedSummary { get; init; }
     public string? SummaryPrompt { get; init; }
 
     public required string ConfluenceCloudId { get; init; }
@@ -31,6 +32,7 @@ internal static class PublisherOptionsImpl
 
             Repository = env(Constants.GitHub.REPOSITORY),
 
+            ProvidedSummary = Environment.GetEnvironmentVariable(Constants.PROVIDED_SUMMARY),
             SummaryPrompt = Environment.GetEnvironmentVariable(Constants.SUMMARY_PROMPT),
 
             ConfluenceCloudId = env(Constants.Confluence.CONFLUENCE_CLOUD_ID),

@@ -15,6 +15,10 @@ inputs:
     required: true
     description: Pull Request title
 
+  provided-summary:
+    required: false
+    description: Supply summary to use instead of having the publisher generate it
+
   summary-prompt:
     required: false
     description: AI prompt to generate the summary

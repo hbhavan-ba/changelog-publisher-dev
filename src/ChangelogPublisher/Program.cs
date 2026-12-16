@@ -42,7 +42,11 @@ builder.Services.AddHttpClient<IPublishService<PRSummary>, ConfluenceService>(
         client.BaseAddress = new Uri("https://api.atlassian.com/ex/confluence/");
     });
 
-builder.Services.AddTransient<ISummaryService<PRModel, PRSummary>, CopilotSummaryService>();
+builder.Services.AddTransient<ISummaryService<PRModel, PRSummary>>((sp) =>
+    publisherOptions.ProvidedSummary is string providedSummary && !string.IsNullOrWhiteSpace(providedSummary) 
+        ? new ProvidedSummaryService(providedSummary)
+        : new CopilotSummaryService(sp.GetRequiredService<ILogger<CopilotSummaryService>>()));
+
 builder.Services.AddTransient<IChangelogWriterService<PRModel, PRSummary>, ChangelogWriterService>();
 
 using var host = builder.Build();

@@ -2,6 +2,7 @@
 
 internal class Constants
 {
+    internal const string PROVIDED_SUMMARY = "PROVIDED_SUMMARY";
     internal const string SUMMARY_PROMPT = "SUMMARY_PROMPT";
 
     internal class GitHub
