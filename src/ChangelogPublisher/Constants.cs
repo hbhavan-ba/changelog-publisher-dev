@@ -2,6 +2,8 @@
 
 internal class Constants
 {
+    internal const string SUMMARY_PROMPT = "SUMMARY_PROMPT";
+
     internal class GitHub
     {
         internal const string GH_TOKEN = "GH_TOKEN";

@@ -15,6 +15,10 @@ inputs:
     required: true
     description: Pull Request title
 
+  summary-prompt:
+    required: false
+    description: AI prompt to generate the summary
+
   confluence-cloud-id:
     required: true
     description: Confluence Cloud ID of organization

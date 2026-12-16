@@ -26,31 +26,20 @@ builder.Services.AddLogging(opt => opt.AddConsole());
 builder.Services.AddHttpClient<IChangeService<PRModel>, GithubService>(
     client =>
     {
-        client.BaseAddress = new Uri(
-            "https://api.github.com/"
-        );
+        client.BaseAddress = new Uri("https://api.github.com/"); 
 
-        client.DefaultRequestHeaders.UserAgent.ParseAdd(
-            "ChangelogPublisher/1.0"
-        );
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("ChangelogPublisher/1.0");
 
-        client.DefaultRequestHeaders.Accept.ParseAdd(
-            "application/vnd.github+json"
-        );
+        client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
 
-        client.DefaultRequestHeaders.Authorization = 
-            new System.Net.Http.Headers.AuthenticationHeaderValue(
-                "Bearer",
-                publisherOptions.GitHubToken);
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", publisherOptions.GitHubToken);
     }
 );
 
 builder.Services.AddHttpClient<IPublishService<PRSummary>, ConfluenceService>(
     client =>
     {
-        client.BaseAddress = new Uri(
-            "https://api.atlassian.com/ex/confluence/"
-        );
+        client.BaseAddress = new Uri("https://api.atlassian.com/ex/confluence/");
     });
 
 builder.Services.AddTransient<ISummaryService<PRModel, PRSummary>, CopilotSummaryService>();

@@ -5,7 +5,9 @@ public sealed class PublisherOptions
     public required string GitHubToken { get; init; }
     public required string PullRequestNumber { get; init; }
     public required string PullRequestTitle { get; init; }
-    public required string Repository {get; init; }
+    public required string Repository { get; init; }
+
+    public string? SummaryPrompt { get; init; }
 
     public required string ConfluenceCloudId { get; init; }
     public required string ConfluenceSpaceId { get; init; }
@@ -26,7 +28,10 @@ internal static class PublisherOptionsImpl
             GitHubToken = env(Constants.GitHub.GH_TOKEN),
             PullRequestNumber = env(Constants.GitHub.PULL_REQUEST_NUMBER),
             PullRequestTitle = env(Constants.GitHub.PULL_REQUEST_TITLE),
+
             Repository = env(Constants.GitHub.REPOSITORY),
+
+            SummaryPrompt = Environment.GetEnvironmentVariable(Constants.SUMMARY_PROMPT),
 
             ConfluenceCloudId = env(Constants.Confluence.CONFLUENCE_CLOUD_ID),
             ConfluenceSpaceId = env(Constants.Confluence.CONFLUENCE_SPACE_ID),

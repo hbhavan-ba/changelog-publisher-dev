@@ -46,6 +46,9 @@ jobs:
           github-token: ${{ github.token }}
           pull-request-number: ${{ github.event.pull_request.number }}
           pull-request-title: ${{ github.event.pull_request.title }}
+
+          # Optional prompt to use when generating the summary
+          summary-prompt: ${{ vars.SUMMARY_PROMPT }}
           # Confluence Cloud ID of organization. See `READ_ME.md` for Brown Advisory's Confluence Cloud ID.
           confluence-cloud-id: ${{ vars.CONFLUENCE_CLOUD_ID }}
           # Confluence Space ID where the change tracking page is located.

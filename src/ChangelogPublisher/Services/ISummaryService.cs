@@ -12,5 +12,5 @@ internal interface ISummaryService<TChange, TSummary>
     /// </summary>
     /// <param name="change"><typeparamref name="TChange"/> retrieved from an <see cref="IChangeService{TChange}"/></param>
     /// <returns></returns>
-    internal Task<TSummary> GenerateSummary(TChange change);
+    internal Task<TSummary> GenerateSummary(TChange change, string? summaryPrompt = null);
 }
